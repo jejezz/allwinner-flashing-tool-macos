@@ -423,7 +423,7 @@ The pipeline is shared, but these are SoC-specific and have to be re-checked aga
 ## Credits
 
 - App icon source: an [Icons8](https://icons8.com) Sticker glyph (`gui/assets/icon/source_glyph.svg`; paid plan, so no in-app credit). `gui/tool/icon/generate_icons.py` puts it on the shared plate from [application-release-templates](https://github.com/jejezz/application-release-templates) and writes the macOS, Windows and Linux icons in one go (`cd gui && python3 tool/icon/generate_icons.py`, needs Pillow).
-- Font: [SeoulNamsan](https://www.seoul.go.kr/seoul/font.do) (Seoul Metropolitan Government)
+- Font: [Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum) (SIL Open Font License)
 - USB: [libusb](https://libusb.info) (LGPL-2.1) — full text in the app's "Open Source Licenses" page
 
 ## Documentation

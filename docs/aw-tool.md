@@ -501,7 +501,7 @@ EFEX
 ## 크레딧
 
 - 앱 아이콘 원본: [Icons8](https://icons8.com) Sticker 글리프(`gui/assets/icon/source_glyph.svg`, 유료 플랜이라 앱 안 표기는 하지 않는다). `gui/tool/icon/generate_icons.py`가 [application-release-templates](https://github.com/jejezz/application-release-templates)의 공통 판에 올려 macOS·Windows·Linux 아이콘을 한 번에 만든다 (`cd gui && python3 tool/icon/generate_icons.py`, Pillow 필요).
-- 글꼴: [서울남산체](https://www.seoul.go.kr/seoul/font.do) (서울특별시)
+- 글꼴: [고운돋움](https://github.com/yangheeryu/Gowun-Dodum) (SIL OFL)
 - USB: [libusb](https://libusb.info) (LGPL-2.1) — 앱의 "오픈소스 라이선스" 화면에 원문이 있다
 
 ## 문서

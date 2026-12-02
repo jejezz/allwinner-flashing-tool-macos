@@ -51,7 +51,7 @@ class AppRadius {
 }
 
 /// Monospace stack for anything the user compares character by character —
-/// sector offsets, partition names, log lines. SeoulNamsan is proportional and
+/// sector offsets, partition names, log lines. GowunDodum is proportional and
 /// misaligns columns of hex. Menlo is macOS-only, so always pass
 /// [kMonoFallback] too ('monospace' doesn't resolve on desktop).
 const kMonoFamily = 'Menlo';
@@ -60,7 +60,7 @@ const kMonoFallback = [
   'Noto Sans Mono', 'Courier New',
 ];
 
-/// Hangul and symbols SeoulNamsan lacks go to the OS's Korean font
+/// Hangul and symbols GowunDodum lacks go to the OS's Korean font
 /// (conventions fonts.md §2).
 const kFontFallback = [
   'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Noto Sans KR', //
@@ -69,7 +69,7 @@ const kFontFallback = [
 class AppTheme {
   const AppTheme._();
 
-  static const _fontFamily = 'SeoulNamsan';
+  static const _fontFamily = 'GowunDodum';
 
   /// The one big action on the main screen — readable from across a bench.
   static final bigButton = FilledButton.styleFrom(

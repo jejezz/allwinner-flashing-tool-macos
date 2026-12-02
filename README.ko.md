@@ -99,7 +99,7 @@ libusb도 필요합니다 (macOS는 `brew install libusb`, Windows는 `--feature
 
 ## 크레딧
 
-- 글꼴: [서울남산체](https://www.seoul.go.kr/seoul/font.do) (서울특별시)
+- 글꼴: [고운돋움](https://github.com/yangheeryu/Gowun-Dodum) (SIL OFL)
 - 아이콘: [Icons8](https://icons8.com)
 - USB: [libusb](https://libusb.info) (LGPL-2.1)
 

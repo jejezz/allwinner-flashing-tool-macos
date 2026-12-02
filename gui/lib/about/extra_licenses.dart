@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 const _entries = <(List<String> packages, String asset)>[
-  (['SeoulNamsan'], 'assets/licenses/seoul-namsan.txt'),
+  (['GowunDodum'], 'assets/licenses/gowun-dodum.txt'),
   // aw-tool (the bundled Rust helper) links libusb through rusb.
   (['libusb'], 'assets/licenses/libusb-lgpl-2.1.txt'),
 ];

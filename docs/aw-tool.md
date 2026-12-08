@@ -405,19 +405,19 @@ cp ../target/release/aw-tool build/linux/x64/release/bundle/aw-tool
 
 버전은 `scripts/bump-version.sh patch|minor|major`로 올린다 (`gui/pubspec.yaml`과 `Cargo.toml`을 함께 올리고 build number는 +1). PR을 병합한 뒤 `main`의 병합 커밋에 태그를 단다.
 
-macOS/Windows 모두 패키징·GitHub 배포가 자동화돼 있다 — 로컬 스크립트로 개별
-플랫폼을 낼 수도 있고, `v*.*.*` 태그를 push하면
-[.github/workflows/release.yml](../.github/workflows/release.yml)이 macOS/Windows/Linux
-세 산출물(`AllwinnerFlasher-<버전>-macos-arm64.dmg`, `-windows-x64-setup.exe`, `-linux-x64.tar.gz`)과 `SHA256SUMS.txt`를 병렬로 빌드해서 **하나의 GitHub 릴리즈로 묶어** 올린다 (하나라도
-실패하면 릴리즈 자체가 생성되지 않는다). macOS는 CI에서 Developer ID로
-서명·공증까지 마친다 (시크릿 등록 완료 — 자세한 내용은
+태그를 push하는 것만으로는 아무 것도 게시되지 않는다. macOS·Windows(Git Bash)·Linux
+컴퓨터에서 각각 태그 커밋을 체크아웃하고 `scripts/package.sh --upload vX.Y.Z`를
+실행하면, 그 OS의 산출물(`AllwinnerFlasher-<버전>-macos-arm64.dmg`, `-windows-x64-setup.exe`, `-linux-x64.tar.gz`)을 만들어
+**초안** GitHub 릴리즈에 올리고 `SHA256SUMS.txt`에서 자기 줄을 갱신한다. 세 OS를 다
+올린 뒤 `gh release edit vX.Y.Z --draft=false`로 게시한다. macOS는 키체인의
+Developer ID로 서명하고 `daylight-notary` 프로필로 공증까지 마친다 (자세한 내용은
 [docs/release-ci.md](release-ci.md) 참고).
 
-릴리즈 산출물은 CI만 만든다. 로컬에서는 `scripts/build-app.sh`(macOS) / `scripts/build-app-windows.ps1`(Windows)로 개발 빌드만 만든다 — v1.1.3까지 쓰던 `scripts/release.sh` / `release-windows.ps1`은 CI와 다른 이름의 산출물로 GitHub 릴리즈를 만들 수 있어서 conventions-v1 적용 때 지웠다.
+릴리즈 산출물은 `scripts/package.sh`만 만든다. `scripts/build-app.sh`(macOS) / `scripts/build-app-windows.ps1`(Windows)는 개발 빌드용이다 — v1.1.3까지 쓰던 `scripts/release.sh` / `release-windows.ps1`은 다른 이름의 산출물로 GitHub 릴리즈를 만들 수 있어서 conventions-v1 적용 때 지웠다.
 
 ### Gatekeeper
 
-> CI가 만든 릴리즈 DMG는 Developer ID로 서명·공증돼 있어 아래 절차가 필요 없다. 이 절은 로컬 스크립트(`scripts/build-app.sh`)로 만든 ad-hoc 서명 앱에만 해당한다.
+> `scripts/package.sh`가 만든 릴리즈 DMG는 Developer ID로 서명·공증돼 있어 아래 절차가 필요 없다. 이 절은 로컬 스크립트(`scripts/build-app.sh`)로 만든 ad-hoc 서명 앱에만 해당한다.
 
 **이 앱은 Apple Developer ID로 서명·공증되지 않았다(ad-hoc 서명).** 내려받은 상태에서는 Gatekeeper가 실행을 막는다 — 실제로 확인했다:
 
@@ -535,5 +535,5 @@ EFEX
 | `tool/readme/` | README 스크린샷·검사 도구 (application-release-templates) |
 | `scripts/build-app.sh` | macOS `.app` 빌드 + helper 동봉 + 재서명 |
 | `scripts/build-app-windows.ps1` | Windows 빌드 + helper(`aw-tool.exe`) 동봉 |
-| `.github/workflows/release.yml` | 태그 push 시 macOS(서명·공증)/Windows/Linux를 병렬 빌드해 하나의 GitHub 릴리즈로 게시 ([docs/release-ci.md](release-ci.md)) |
+| `scripts/package.sh` | 이 OS의 릴리즈 패키지 빌드(macOS는 서명·공증), `--upload vX.Y.Z`로 초안 GitHub 릴리즈에 업로드 ([docs/release-ci.md](release-ci.md)) |
 | `gui/tool/icon/generate_icons.py` | 원본 글리프로 macOS·Windows·Linux 앱 아이콘 생성 |

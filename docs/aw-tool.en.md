@@ -327,19 +327,19 @@ cp ../target/release/aw-tool build/linux/x64/release/bundle/aw-tool
 
 Bump the version with `scripts/bump-version.sh patch|minor|major` (it bumps `gui/pubspec.yaml` and `Cargo.toml` together, build number +1), merge the PR, then tag the merge commit on `main`.
 
-Packaging and GitHub release automation exist for macOS/Windows/Linux — run a
-platform locally, or push a `v*.*.*` tag to have
-[.github/workflows/release.yml](../.github/workflows/release.yml) build all
-three in parallel (`AllwinnerFlasher-<version>-macos-arm64.dmg`, `-windows-x64-setup.exe`, `-linux-x64.tar.gz`, plus `SHA256SUMS.txt`) and publish them as **one** GitHub release (if any platform
-fails, no release is created at all). macOS is signed with a Developer ID and
-notarized in CI (secrets already registered — see
-[docs/release-ci.md](release-ci.md) for details).
+Pushing the tag alone publishes nothing. On a Mac, a Windows PC (Git Bash) and a
+Linux machine, check out the tagged commit and run `scripts/package.sh --upload vX.Y.Z`:
+it builds that OS's package (`AllwinnerFlasher-<version>-macos-arm64.dmg`, `-windows-x64-setup.exe`, `-linux-x64.tar.gz`),
+uploads it to a **draft** GitHub release and updates its own line in `SHA256SUMS.txt`.
+Once all three have uploaded, publish with `gh release edit vX.Y.Z --draft=false`.
+macOS is signed with the Developer ID in the keychain and notarized with the
+`daylight-notary` profile (see [docs/release-ci.md](release-ci.md) for details).
 
-Only CI builds release artifacts. Locally, `scripts/build-app.sh` (macOS) / `scripts/build-app-windows.ps1` (Windows) make development builds — the `scripts/release.sh` / `release-windows.ps1` used up to v1.1.3 could publish GitHub releases under names that differ from CI's, so they were removed when conventions-v1 was applied.
+Only `scripts/package.sh` builds release artifacts. `scripts/build-app.sh` (macOS) / `scripts/build-app-windows.ps1` (Windows) make development builds — the `scripts/release.sh` / `release-windows.ps1` used up to v1.1.3 could publish GitHub releases under different names, so they were removed when conventions-v1 was applied.
 
 ### Gatekeeper
 
-> Release DMGs built by CI are Developer ID signed and notarized and need none of this. This section only applies to ad-hoc signed apps from the local script (`scripts/build-app.sh`).
+> Release DMGs built by `scripts/package.sh` are Developer ID signed and notarized and need none of this. This section only applies to ad-hoc signed apps from the local script (`scripts/build-app.sh`).
 
 **The app is not signed or notarised with an Apple Developer ID** — it is ad-hoc signed. Downloaded, Gatekeeper refuses to run it, which was checked rather than assumed:
 
@@ -454,5 +454,5 @@ The full investigation — protocol evidence (where in the vendor sources), hard
 | `tool/readme/` | README screenshot and check tools (application-release-templates) |
 | `scripts/build-app.sh` | Build the macOS `.app`, bundle the helper, re-sign |
 | `scripts/build-app-windows.ps1` | Build for Windows, bundle the helper (`aw-tool.exe`) |
-| `.github/workflows/release.yml` | On a tag push, build macOS (signed+notarized)/Windows/Linux in parallel and publish one GitHub release ([docs/release-ci.md](release-ci.md)) |
+| `scripts/package.sh` | Build this OS's release package (macOS signed+notarized); `--upload vX.Y.Z` uploads it to a draft GitHub release ([docs/release-ci.md](release-ci.md)) |
 | `gui/tool/icon/generate_icons.py` | Generates the macOS, Windows and Linux app icons from the source glyph |

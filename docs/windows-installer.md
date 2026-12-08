@@ -1,6 +1,6 @@
 # Windows 인스톨러 만들기
 
-`scripts/build-app-windows.ps1`은 `gui\build\windows\x64\runner\Release\`에 실행 파일 폴더를 만들 뿐, 더블클릭 한 번으로 설치되는 인스톨러(`setup.exe`)는 만들지 않는다. 그 폴더를 Inno Setup 인스톨러로 패키징하는 절차를 정리한 것이 이 문서다. 보통은 태그를 push해서 GitHub Actions로 만들고([release-ci.md](release-ci.md)), 이 문서는 CI 없이 로컬에서 인스톨러를 만들어 확인할 때의 절차다.
+`scripts/build-app-windows.ps1`은 `gui\build\windows\x64\runner\Release\`에 실행 파일 폴더를 만들 뿐, 더블클릭 한 번으로 설치되는 인스톨러(`setup.exe`)는 만들지 않는다. 그 폴더를 Inno Setup 인스톨러로 패키징하는 절차를 정리한 것이 이 문서다. 릴리즈용 인스톨러는 `scripts/package.sh`가 Git Bash에서 같은 `app.iss`로 만들고([release-ci.md](release-ci.md)), 이 문서는 그 스크립트 없이 손으로 인스톨러를 만들어 확인할 때의 절차다.
 
 **빌드 스크립트는 이미 저장소에 있다** — [`installer/windows/app.iss`](../installer/windows/app.iss). [application-release-templates](https://github.com/jejezz/application-release-templates) `desktop/installer/windows/app.iss`(conventions-v1)를 이 저장소 경로(`gui/`)에 맞춘 것이고, `AllwinnerFlasher-<version>-windows-x64-setup.exe`를 만든다. (v1.1.3까지 있던 WiX `.wxs`는 한 번도 컴파일해 보지 못해 규약에 따라 지웠다.)
 
@@ -51,7 +51,7 @@ winget install JRSoftware.InnoSetup
 
 ## GitHub 릴리즈에 올리기
 
-손으로 올리지 않는다. 태그를 push하면 CI가 같은 스크립트로 인스톨러를 만들어 macOS·Linux 산출물, `SHA256SUMS.txt`와 함께 한 릴리즈로 올린다 ([release-ci.md](release-ci.md)).
+손으로 올리지 않는다. 태그를 push한 뒤 Windows PC의 Git Bash에서 태그 커밋으로 `scripts/package.sh --upload vX.Y.Z`를 실행하면 같은 `app.iss`로 인스톨러를 만들어 초안 릴리즈에 올리고 `SHA256SUMS.txt`의 Windows 줄을 갱신한다. macOS·Linux도 올린 뒤 `gh release edit vX.Y.Z --draft=false`로 게시한다 ([release-ci.md](release-ci.md)).
 
 ## 배포 노트에 적어둘 것
 

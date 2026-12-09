@@ -79,7 +79,7 @@ flutter run -d {{RUN_DEVICE}}
 
 {{TODO: Anything else needed to build (native tools, env vars). Link docs/ for architecture: [ARCHITECTURE.md](ARCHITECTURE.md), [UI_UX.md](UI_UX.md).}}
 
-Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z` — CI builds and publishes every platform. Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
+Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z`. CI releases (public repositories) run `gh workflow run release-ci.yml --ref vX.Y.Z -f publish=true` on that tag; local releases (private) run `scripts/package.sh --upload vX.Y.Z` on each supported OS and then publish the draft. Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## Credits
 

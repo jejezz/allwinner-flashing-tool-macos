@@ -95,7 +95,7 @@ libusb도 필요합니다 (macOS는 `brew install libusb`, Windows는 `--feature
 
 해결: 장치 관리자 → 장치 → **디바이스 제거** → **"이 장치의 드라이버 소프트웨어를 삭제합니다"** 체크(관리자 권한 필요) → 보드를 FEL 모드로 다시 연결 → Zadig으로 WinUSB 재바인딩. 자세한 내용: [USB 드라이버 — 기존에 설치된 벤더 드라이버](docs/aw-tool.md#usb-드라이버).
 
-릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그. CI가 모든 플랫폼을 빌드해서 올립니다. 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
+릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그. 그 태그에서 `gh workflow run release.yml --ref vX.Y.Z -f publish=true`를 실행하면(Daylight Taskbench가 실행) CI가 모든 플랫폼을 빌드해서 올립니다. 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## 크레딧
 

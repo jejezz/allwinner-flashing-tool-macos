@@ -12,7 +12,10 @@ name: Release
 #     gui/macos/Runner/Configs/Release.xcconfig — so the DMG is
 #     *-macos-arm64.dmg rather than the template's *-macos-universal.dmg.
 #
-# Push a `vX.Y.Z` (or `vX.Y.Z-rc.N`) tag to:
+# Never starts by itself — pushing a tag does nothing (conventions/workflow.md:
+# a public repository releases the CI way). The user releases from Daylight
+# Taskbench, which runs on a `vX.Y.Z` (or `vX.Y.Z-rc.N`) tag:
+#   gh workflow run release.yml --ref vX.Y.Z -f publish=true
 #   1. check  — the tag must equal gui/pubspec.yaml's version (and
 #               Cargo.toml's), and every translation must be present
 #               (conventions/versioning.md, localization.md)
@@ -21,13 +24,16 @@ name: Release
 #               asset plus SHA256SUMS.txt. If any build fails, nothing is
 #               published.
 #
-# workflow_dispatch runs steps 1–2 only (build check); it never creates a
-# Release (conventions/tagging.md §3).
+# Without `publish=true` (or on a branch) steps 1–2 only run: a build check
+# (conventions/tagging.md §3). Keep the `publish` input: Daylight Taskbench
+# recognises the CI release workflow by it.
 on:
-  push:
-    tags:
-      - "v*.*.*"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Create the GitHub Release (run on a vX.Y.Z tag)
+        type: boolean
+        default: false
 
 env:
   # Pin Flutter so re-running a tag rebuilds the same thing
@@ -438,8 +444,8 @@ jobs:
           if-no-files-found: error
 
   release:
-    # Tag pushes only — a manual run is a build check (conventions/tagging.md §3).
-    if: github.ref_type == 'tag'
+    # Only when asked to publish, and only for a tag (conventions/tagging.md §3).
+    if: github.ref_type == 'tag' && inputs.publish
     runs-on: ubuntu-latest
     needs: [check, build-macos, build-windows, build-linux]
     permissions:

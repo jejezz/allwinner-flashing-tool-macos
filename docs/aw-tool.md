@@ -406,7 +406,7 @@ cp ../target/release/aw-tool build/linux/x64/release/bundle/aw-tool
 버전은 `scripts/bump-version.sh patch|minor|major`로 올린다 (`gui/pubspec.yaml`과 `Cargo.toml`을 함께 올리고 build number는 +1). PR을 병합한 뒤 `main`의 병합 커밋에 태그를 단다.
 
 macOS/Windows 모두 패키징·GitHub 배포가 자동화돼 있다 — 로컬 스크립트로 개별
-플랫폼을 낼 수도 있고, `v*.*.*` 태그를 push하면
+플랫폼을 낼 수도 있고, `v*.*.*` 태그에서 `gh workflow run release.yml --ref vX.Y.Z -f publish=true`를 실행하면(Daylight Taskbench가 실행)
 [.github/workflows/release.yml](../.github/workflows/release.yml)이 macOS/Windows/Linux
 세 산출물(`AllwinnerFlasher-<버전>-macos-arm64.dmg`, `-windows-x64-setup.exe`, `-linux-x64.tar.gz`)과 `SHA256SUMS.txt`를 병렬로 빌드해서 **하나의 GitHub 릴리즈로 묶어** 올린다 (하나라도
 실패하면 릴리즈 자체가 생성되지 않는다). macOS는 CI에서 Developer ID로
@@ -535,5 +535,5 @@ EFEX
 | `tool/readme/` | README 스크린샷·검사 도구 (application-release-templates) |
 | `scripts/build-app.sh` | macOS `.app` 빌드 + helper 동봉 + 재서명 |
 | `scripts/build-app-windows.ps1` | Windows 빌드 + helper(`aw-tool.exe`) 동봉 |
-| `.github/workflows/release.yml` | 태그 push 시 macOS(서명·공증)/Windows/Linux를 병렬 빌드해 하나의 GitHub 릴리즈로 게시 ([docs/release-ci.md](release-ci.md)) |
+| `.github/workflows/release.yml` | 태그에서 `publish=true`로 실행하면 macOS(서명·공증)/Windows/Linux를 병렬 빌드해 하나의 GitHub 릴리즈로 게시 ([docs/release-ci.md](release-ci.md)) |
 | `gui/tool/icon/generate_icons.py` | 원본 글리프로 macOS·Windows·Linux 앱 아이콘 생성 |

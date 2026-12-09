@@ -1,6 +1,6 @@
 # GitHub Actions 릴리즈 워크플로
 
-`v*.*.*` 태그를 push하면 macOS/Windows/Linux 세 산출물을 병렬로 빌드해서 하나의
+`v*.*.*` 태그에서 `publish=true`로 실행하면 macOS/Windows/Linux 세 산출물을 병렬로 빌드해서 하나의
 GitHub 릴리즈로 묶어 올리는 워크플로다.
 [`.github/workflows/release.yml`](../.github/workflows/release.yml) 파일
 하나로 구성돼 있으며,
@@ -16,9 +16,9 @@ GitHub 릴리즈로 묶어 올리는 워크플로다.
 | `build-macos` | `cargo build --features vendored` → `flutter build macos` → 헬퍼 동봉 → Developer ID 서명 → DMG(`AllwinnerFlasher-<버전>-macos-arm64.dmg`) → 공증 |
 | `build-windows` | `cargo build --features vendored` → `flutter build windows` → 헬퍼 동봉 → Inno Setup(`installer/windows/app.iss`) → `AllwinnerFlasher-<버전>-windows-x64-setup.exe` |
 | `build-linux` | `cargo build`(vendored 아님 — [aw-tool.md](aw-tool.md) "Linux" 참고) → `flutter build linux` → 헬퍼·아이콘·`.desktop`·`install.sh` 동봉 → `AllwinnerFlasher-<버전>-linux-x64.tar.gz` |
-| `release` | 태그 push일 때만, 위 세 잡이 **모두** 성공한 뒤 실행 — 아티팩트와 `SHA256SUMS.txt`를 모아 `.github/release-notes-header.md` + 자동 생성 노트로 한 번에 공개 |
+| `release` | 태그에서 `publish=true`로 실행했을 때만, 위 세 잡이 **모두** 성공한 뒤 실행 — 아티팩트와 `SHA256SUMS.txt`를 모아 `.github/release-notes-header.md` + 자동 생성 노트로 한 번에 공개 |
 
-`workflow_dispatch`(Actions 탭의 "Run workflow")로 돌리면 `check`와 세 빌드만
+`publish=true` 없이(또는 브랜치에서) 돌리면 `check`와 세 빌드만
 돌고 릴리스는 만들지 않는다 — 워크플로를 고친 뒤 태그 전에 한 번 돌려 본다.
 Flutter 버전은 `FLUTTER_VERSION`(3.47.1)으로 고정돼 있다.
 
@@ -44,7 +44,7 @@ Flutter 버전은 `FLUTTER_VERSION`(3.47.1)으로 고정돼 있다.
 | Linux | 없음 | tarball만 생성, 서명 개념 자체가 없음 |
 
 **위 macOS 시크릿 6개는 이미 저장소에 등록돼 있다** (`gh secret list`로 확인함,
-2026-09-21). 태그를 push하면 `build-macos`가 실제 Developer ID로 서명하고
+2026-09-21). 태그에서 릴리스를 돌리면 `build-macos`가 실제 Developer ID로 서명하고
 공증까지 마친 DMG를 만든다 — 로컬의 `scripts/build-app.sh`는
 여전히 ad-hoc(`codesign --sign -`)로만 서명하지만, CI 산출물은 그것과 다르다.
 
@@ -59,11 +59,13 @@ app", "Notarize DMG" 세 스텝을 지우면 된다 — `flutter build macos --r
 ```bash
 git tag v0.1.2
 git push origin v0.1.2
+gh workflow run release.yml --ref v0.1.2 -f publish=true
 ```
 
-`v*.*.*` 형태의 태그를 push하면 자동으로 시작된다. 수동 실행(`workflow_dispatch`)은
-지원하지 않는다 — 템플릿과 동일하게, 세 플랫폼 잡을 하나의 태그 이벤트로 묶어서
-`release` 잡이 정확히 그 태그에 대해서만 한 번 돌게 하기 위함이다.
+태그를 push하는 것만으로는 아무것도 돌지 않는다 (공개 저장소는 CI 방식이고,
+Daylight Taskbench가 `publish` 입력으로 이 워크플로를 알아본다 — 규약 `workflow.md`).
+보통은 Daylight Taskbench의 릴리스 흐름이 위 명령을 실행한다. `release` 잡은
+태그에서 `publish=true`로 실행했을 때만 돈다.
 
 **태그를 찍기 전에** `Cargo.toml`과 `gui/pubspec.yaml`의 버전을 올려 둘 것 —
 태그는 GitHub 릴리즈 이름과 (macOS DMG/Windows 인스톨러의 표시 버전)만

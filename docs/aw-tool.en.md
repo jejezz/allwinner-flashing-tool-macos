@@ -454,5 +454,5 @@ The full investigation — protocol evidence (where in the vendor sources), hard
 | `tool/readme/` | README screenshot and check tools (application-release-templates) |
 | `scripts/build-app.sh` | Build the macOS `.app`, bundle the helper, re-sign |
 | `scripts/build-app-windows.ps1` | Build for Windows, bundle the helper (`aw-tool.exe`) |
-| `.github/workflows/release.yml` | On a tag push, build macOS (signed+notarized)/Windows/Linux in parallel and publish one GitHub release ([docs/release-ci.md](release-ci.md)) |
+| `.github/workflows/release.yml` | Run with `publish=true` on a tag: build macOS (signed+notarized)/Windows/Linux in parallel and publish one GitHub release ([docs/release-ci.md](release-ci.md)) |
 | `gui/tool/icon/generate_icons.py` | Generates the macOS, Windows and Linux app icons from the source glyph |

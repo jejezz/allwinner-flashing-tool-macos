@@ -51,7 +51,7 @@ winget install JRSoftware.InnoSetup
 
 ## GitHub 릴리즈에 올리기
 
-손으로 올리지 않는다. 태그를 push하면 CI가 같은 스크립트로 인스톨러를 만들어 macOS·Linux 산출물, `SHA256SUMS.txt`와 함께 한 릴리즈로 올린다 ([release-ci.md](release-ci.md)).
+손으로 올리지 않는다. 태그에서 `publish=true`로 릴리스 워크플로를 실행하면 CI가 같은 스크립트로 인스톨러를 만들어 macOS·Linux 산출물, `SHA256SUMS.txt`와 함께 한 릴리즈로 올린다 ([release-ci.md](release-ci.md)).
 
 ## 배포 노트에 적어둘 것
 

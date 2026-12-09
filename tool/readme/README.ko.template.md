@@ -79,7 +79,7 @@ flutter run -d {{RUN_DEVICE}}
 
 {{TODO: 빌드에 더 필요한 것(네이티브 도구, 환경 변수). 구조 문서 링크: [ARCHITECTURE.md](ARCHITECTURE.md), [UI_UX.md](UI_UX.md).}}
 
-릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그. 로컬 방식이면 OS마다 `scripts/package.sh --upload vX.Y.Z`를 실행해 초안 릴리스를 게시하고, CI 방식이면 태그 푸시가 빌드해 게시합니다. 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
+릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그. CI가 모든 플랫폼을 빌드해서 올립니다. 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## 크레딧
 

@@ -1,7 +1,8 @@
 ; Inno Setup script template for a Flutter Windows desktop app
 ; (jejezz/application-release-templates desktop/ @ conventions-v1).
 ;
-; Run by scripts/package.sh on Windows, which passes MyAppName / MyFileName / MyAppVersion /
+; Run by .github/workflows/release.yml's `build-windows` job on every
+; `vX.Y.Z` tag push, which passes MyAppName / MyFileName / MyAppVersion /
 ; MyAppNumericVersion / MyAppExeName via `ISCC /D...` (read from the tag,
 ; AppInfo.xcconfig and windows/CMakeLists.txt). The fallbacks below are only
 ; for a local, manual compile — MyAppVersion 0.0.0 marks such a build.

@@ -6,7 +6,7 @@
 #   ./install.sh            install (or upgrade)
 #   ./install.sh --remove   uninstall
 #
-# Copied into the release tarball by scripts/package.sh, which
+# Copied into the release tarball by .github/workflows/release.yml, which
 # fills in @FILE_NAME@ and @APP_ID@. Nothing is written outside ~/.local.
 
 set -euo pipefail

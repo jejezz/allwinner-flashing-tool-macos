@@ -4,6 +4,8 @@
 https://github.com/jejezz/application-release-templates/tree/main/conventions
 규약을 따른다. 이 앱에 적용된 규약 버전: conventions-v1 (미적용: README 데모 GIF, 공통 theme/app_theme.dart — 앱 자체 lib/theme.dart 유지)
 
+- 아이콘은 흑청색 정사각형 칩 + 오른쪽 아래 고양이 발자국 도장(앱은 `gui/`)이다(2026-12-18, 규약 icons.md의 "도장 방식"). `python3 tool/icon/make_flasher_icon.py`가 만든다. 판은 크림색 단색, Windows·Linux는 판 없이 모양만. 도장은 모든 앱이 같은 크기(마스터 1024px에서 388px)다. 손으로 고치지 않는다. `generate_icons.py`는 공통 파일 사본이라 건드리지 않는다. 고양이 원본·`cat.json`은 쓰지 않는다.
+
 ## 이 저장소가 템플릿과 다른 점
 
 - Flutter 앱은 `gui/`에, Rust CLI(`aw-tool`)는 저장소 루트에 있다. 릴리스

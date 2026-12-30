@@ -243,3 +243,16 @@ class AuroraBackground extends StatelessWidget {
     );
   }
 }
+
+/// 제목 표시줄에 넘길 테마. 이 앱의 색 구성표에는 보조 글자색과 구분선 색이 없어
+/// ([ColorScheme.onSurfaceVariant]·[ColorScheme.outline]) 앱의 색을 채워 준다 (conventions/title-bar.md §1).
+ThemeData titleBarTheme(ThemeData theme) {
+  final scheme = theme.colorScheme;
+  final dark = scheme.brightness == Brightness.dark;
+  return theme.copyWith(
+    colorScheme: scheme.copyWith(
+      onSurfaceVariant: theme.textTheme.bodyMedium?.color,
+      outline: dark ? AppColors.strokeStrong : const Color(0x24000000),
+    ),
+  );
+}

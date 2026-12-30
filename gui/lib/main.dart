@@ -25,7 +25,7 @@ import 'troubleshoot.dart';
 import 'update/update_scope.dart';
 import 'update/update_service.dart';
 import 'widgets.dart';
-import 'window/focus_tint.dart';
+import 'window/title_bar_style.dart';
 import 'window/window_placement.dart';
 
 Future<void> main() async {
@@ -102,14 +102,14 @@ class _FlasherAppState extends State<FlasherApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    widget.settings.addListener(_syncWindowBrightness);
-    _syncWindowBrightness();
+    widget.settings.addListener(_syncTitleBar);
+    _syncTitleBar();
     widget.updates?.startAutomaticCheck(_navigatorKey);
   }
 
   @override
   void dispose() {
-    widget.settings.removeListener(_syncWindowBrightness);
+    widget.settings.removeListener(_syncTitleBar);
     WidgetsBinding.instance.removeObserver(this);
     widget.model.dispose();
     super.dispose();
@@ -144,9 +144,10 @@ class _FlasherAppState extends State<FlasherApp> with WidgetsBindingObserver {
   // Picking dark in the app while the OS is light would otherwise leave a
   // light title bar above a dark window (conventions theming.md §4).
   @override
-  void didChangePlatformBrightness() => _syncWindowBrightness();
+  void didChangePlatformBrightness() => _syncTitleBar();
 
-  void _syncWindowBrightness() {
+  /// 제목 표시줄의 밝기(theming.md §4)와 색(title-bar.md)을 앱 테마에 맞춘다.
+  void _syncTitleBar() {
     if (Platform.isLinux) return;
     final brightness = switch (widget.settings.themeMode) {
       ThemeMode.light => Brightness.light,
@@ -155,6 +156,7 @@ class _FlasherAppState extends State<FlasherApp> with WidgetsBindingObserver {
         WidgetsBinding.instance.platformDispatcher.platformBrightness,
     };
     windowManager.setBrightness(brightness);
+    applyTitleBarStyle(titleBarTheme(brightness == Brightness.dark ? AppTheme.dark() : AppTheme.light()));
   }
 
   void _showAbout() {
@@ -400,21 +402,12 @@ class _Header extends StatelessWidget {
       ],
     );
 
-    // 창이 포커스를 받으면 헤더 배경이 서서히 물든다. 오른쪽 아이콘 버튼은 모두 20으로 맞춘다
-    // (ui-ux.md §4).
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: Stack(
-        children: [
-          const Positioned.fill(child: FocusTint()),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: IconButtonTheme(
-              data: IconButtonThemeData(style: IconButton.styleFrom(iconSize: 20)),
-              child: row,
-            ),
-          ),
-        ],
+    // 오른쪽 아이콘 버튼은 모두 20으로 맞춘다 (ui-ux.md §4).
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: IconButtonTheme(
+        data: IconButtonThemeData(style: IconButton.styleFrom(iconSize: 20)),
+        child: row,
       ),
     );
   }

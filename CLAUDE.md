@@ -20,3 +20,7 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
   Windows Inno Setup `AppId` `{B7B6E1A0-6E6D-4C3E-9C1A-1F3AEFE80001}`.
 - CLI·빌드·USB 드라이버·실기 검증 현황은 `docs/aw-tool.md`, 프로토콜 조사는
   `docs/T527-T507-FEL-EFEX-기술조사.md`.
+
+## 제목 표시줄과 앱 바
+
+- 공통 규약 `conventions/title-bar.md` 적용(2026-12-30). OS가 그리는 제목 표시줄을 바로 아래 앱 바와 같은 색으로 잇고, 창 테두리는 구분선 색을 그 위에 섞어 그린다(`lib/window/title_bar_style.dart`, `windows/runner/title_bar.*`, `MainFlutterWindow.swift`의 `TitleBarStyle`). 앱 바 대신 머리 줄(`_Header`)이 아이콘과 이름을 보이므로 제목은 숨긴다. 바탕(`AuroraBackground`)이 그라디언트라 제목 표시줄은 그 시작색(`scaffoldBackgroundColor`)이다. macOS는 **미확인**. `FocusTint`는 다시 넣지 않는다.
